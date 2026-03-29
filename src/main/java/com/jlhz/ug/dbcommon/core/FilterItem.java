@@ -326,4 +326,84 @@ public class FilterItem {
                 ", grouped=" + grouped +
                 '}';
     }
+
+    // 显式 getter 方法
+    public String getField() {
+        return field;
+    }
+
+    public FilterType getOperator() {
+        return operator;
+    }
+
+    public List<Object> getValues() {
+        return values;
+    }
+
+    public LogicType getLogicType() {
+        return logicType;
+    }
+
+    public List<FilterItem> getChildren() {
+        return children;
+    }
+
+    public boolean isGrouped() {
+        return grouped;
+    }
+
+    // 显式 builder 方法
+    public static FilterItemBuilder builder() {
+        return new FilterItemBuilder();
+    }
+
+    public static class FilterItemBuilder {
+        private String field;
+        private FilterType operator;
+        private List<Object> values;
+        private LogicType logicType = LogicType.AND;
+        private List<FilterItem> children;
+        private boolean grouped;
+
+        public FilterItemBuilder field(String field) {
+            this.field = field;
+            return this;
+        }
+
+        public FilterItemBuilder operator(FilterType operator) {
+            this.operator = operator;
+            return this;
+        }
+
+        public FilterItemBuilder values(List<Object> values) {
+            this.values = values;
+            return this;
+        }
+
+        public FilterItemBuilder logicType(LogicType logicType) {
+            this.logicType = logicType;
+            return this;
+        }
+
+        public FilterItemBuilder children(List<FilterItem> children) {
+            this.children = children;
+            return this;
+        }
+
+        public FilterItemBuilder grouped(boolean grouped) {
+            this.grouped = grouped;
+            return this;
+        }
+
+        public FilterItem build() {
+            FilterItem item = new FilterItem();
+            item.field = this.field;
+            item.operator = this.operator;
+            item.values = this.values;
+            item.logicType = this.logicType;
+            item.children = this.children;
+            item.grouped = this.grouped;
+            return item;
+        }
+    }
 }
