@@ -103,4 +103,21 @@ public class PageRequest {
     public boolean hasSorts() {
         return sorts != null && !sorts.isEmpty();
     }
+
+    // 显式 getter 方法（兼容 Lombok 可能未生成的情况）
+    public int getPage() {
+        return page;
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    public List<FilterItem> getFilters() {
+        return filters;
+    }
+
+    public List<SortItem> getSorts() {
+        return sorts;
+    }
 }

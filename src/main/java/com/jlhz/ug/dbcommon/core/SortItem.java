@@ -60,4 +60,51 @@ public class SortItem {
                 .priority(priority)
                 .build();
     }
+
+    // 显式 getter 方法
+    public String getField() {
+        return field;
+    }
+
+    public boolean isAsc() {
+        return asc;
+    }
+
+    public int getPriority() {
+        return priority;
+    }
+
+    // Builder 方法
+    public static SortItemBuilder builder() {
+        return new SortItemBuilder();
+    }
+
+    public static class SortItemBuilder {
+        private String field;
+        private boolean asc;
+        private int priority;
+
+        public SortItemBuilder field(String field) {
+            this.field = field;
+            return this;
+        }
+
+        public SortItemBuilder asc(boolean asc) {
+            this.asc = asc;
+            return this;
+        }
+
+        public SortItemBuilder priority(int priority) {
+            this.priority = priority;
+            return this;
+        }
+
+        public SortItem build() {
+            SortItem item = new SortItem();
+            item.field = this.field;
+            item.asc = this.asc;
+            item.priority = this.priority;
+            return item;
+        }
+    }
 }
