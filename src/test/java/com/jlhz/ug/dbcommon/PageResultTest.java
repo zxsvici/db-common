@@ -1,5 +1,6 @@
 package com.jlhz.ug.dbcommon;
 
+import com.jlhz.ug.dbcommon.core.PageRequest;
 import com.jlhz.ug.dbcommon.core.PageResult;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -18,7 +19,7 @@ public class PageResultTest {
     @Test
     @DisplayName("测试创建空分页结果")
     void testEmpty() {
-        com.jlhz.ug.dbcommon.core.PageRequest request = com.jlhz.ug.dbcommon.core.PageRequest.of(1, 20);
+        PageRequest request = PageRequest.of(1, 20);
         PageResult<String> result = PageResult.empty(request);
 
         assertEquals(1, result.getPage());
